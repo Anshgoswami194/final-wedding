@@ -144,24 +144,30 @@ export default function App() {
       <section id="story" className="panel story">
         <Flourish/><p className="eyebrow">CHAPTER ONE · OUR STORY</p><h2>Better Together</h2>
         <p className="lead">Some moments are worth holding on to forever.</p>
-        <div className="gallery" aria-label="Spandan and Krishna wedding photo gallery">
-  {[1, 2, 3].map((index) => (
-    <div className="photo-hanger" key={index}>
+      
+<div className="gallery" aria-label="Spandan and Krishna wedding photo gallery">
+  {[
+    'WhatsApp Image 2026-12-08 at 9.49.54 AM',
+    'WhatsApp Image 2026-12-08 at 9.54.55 AM',
+    'WhatsApp Image 2026-12-08 at 9.58.59 AM'
+  ].map((image, index) => (
+    <div className="photo-hanger" key={image}>
       <button
-        className={`portrait ${photo === index - 1 ? 'featured' : ''}`}
-        onClick={() => setPhoto(index - 1)}
-        aria-label={`Show wedding photo ${index}`}
-        aria-pressed={photo === index - 1}
+        className={`portrait ${photo === index ? 'featured' : ''}`}
+        onClick={() => setPhoto(index)}
+        aria-label={`Show wedding photo ${index + 1}`}
+        aria-pressed={photo === index}
       >
         <Photo
-          name={`${index}`}
+          name={image}
           extension="jpeg"
-          alt={`Spandan and Krishna wedding photograph ${index}`}
+          alt={`Spandan and Krishna wedding photograph ${index + 1}`}
         />
       </button>
     </div>
   ))}
 </div>
+
         <div className="gallery-controls"><button aria-label="Previous photo" onClick={() => setPhoto((photo+2)%3)}>←</button><p aria-live="polite">{captions[photo]}</p><button aria-label="Next photo" onClick={() => setPhoto((photo+1)%3)}>→</button></div>
         <p className="gallery-note">Our Beautiful Memories • {photo+1} / 3</p>
       </section>
